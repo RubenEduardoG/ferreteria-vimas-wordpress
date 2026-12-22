@@ -1,0 +1,119 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": { "contentSize": "760px", "wideSize": "1240px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "ink", "name": "Acero oscuro", "color": "#15181c" },
+				{ "slug": "steel", "name": "Acero", "color": "#262b31" },
+				{ "slug": "iron", "name": "Hierro", "color": "#59616b" },
+				{ "slug": "concrete", "name": "Hormigón", "color": "#e7e4dd" },
+				{ "slug": "paper", "name": "Papel", "color": "#f5f3ee" },
+				{ "slug": "white", "name": "Blanco", "color": "#ffffff" },
+				{ "slug": "safety", "name": "Amarillo seguridad", "color": "#ffc21a" },
+				{ "slug": "rust", "name": "Óxido", "color": "#b8430f" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "display",
+					"name": "Barlow Condensed",
+					"fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-700-normal.woff2" ] },
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "800", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-800-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "body",
+					"name": "Barlow",
+					"fontFamily": "\"Barlow\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Barlow", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Barlow", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-latin-500-normal.woff2" ] },
+						{ "fontFamily": "Barlow", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-latin-600-normal.woff2" ] }
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "xs", "name": "XS", "size": "0.8125rem", "fluid": false },
+				{ "slug": "s", "name": "S", "size": "0.9375rem", "fluid": false },
+				{ "slug": "m", "name": "M", "size": "1.0625rem", "fluid": false },
+				{ "slug": "l", "name": "L", "size": "1.375rem", "fluid": { "min": "1.2rem", "max": "1.375rem" } },
+				{ "slug": "xl", "name": "XL", "size": "2rem", "fluid": { "min": "1.6rem", "max": "2rem" } },
+				{ "slug": "xxl", "name": "XXL", "size": "3rem", "fluid": { "min": "2.1rem", "max": "3rem" } },
+				{ "slug": "huge", "name": "Gigante", "size": "4.75rem", "fluid": { "min": "2.6rem", "max": "4.75rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "%", "vw" ],
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{ "slug": "10", "name": "1", "size": "0.5rem" },
+				{ "slug": "20", "name": "2", "size": "1rem" },
+				{ "slug": "30", "name": "3", "size": "1.5rem" },
+				{ "slug": "40", "name": "4", "size": "clamp(1.75rem, 3vw, 2.5rem)" },
+				{ "slug": "50", "name": "5", "size": "clamp(2.25rem, 5vw, 4rem)" },
+				{ "slug": "60", "name": "6", "size": "clamp(3rem, 8vw, 6.5rem)" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+		"spacing": {
+			"blockGap": "1.25rem",
+			"padding": { "left": "clamp(1rem, 4vw, 2rem)", "right": "clamp(1rem, 4vw, 2rem)" }
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "var(--wp--preset--font-size--m)",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "700", "lineHeight": "1.05", "letterSpacing": "0.005em", "textTransform": "uppercase" },
+				"color": { "text": "var(--wp--preset--color--ink)" }
+			},
+			"h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xxl)" } },
+			"h2": { "typography": { "fontSize": "var(--wp--preset--font-size--xl)" } },
+			"h3": { "typography": { "fontSize": "var(--wp--preset--font-size--l)" } },
+			"link": {
+				"color": { "text": "var(--wp--preset--color--ink)" },
+				"typography": { "textDecoration": "underline" },
+				":hover": { "color": { "text": "var(--wp--preset--color--rust)" } }
+			},
+			"button": {
+				"color": { "background": "var(--wp--preset--color--safety)", "text": "var(--wp--preset--color--ink)" },
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "700", "fontSize": "1.125rem", "textTransform": "uppercase", "letterSpacing": "0.04em" },
+				"border": { "radius": "2px" },
+				"spacing": { "padding": { "top": "0.8rem", "bottom": "0.8rem", "left": "1.5rem", "right": "1.5rem" } },
+				":hover": { "color": { "background": "var(--wp--preset--color--ink)", "text": "var(--wp--preset--color--safety)" } }
+			}
+		},
+		"blocks": {
+			"core/navigation": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "fontSize": "1.125rem", "textTransform": "uppercase", "letterSpacing": "0.04em" }
+			},
+			"core/site-title": {
+				"typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "800", "textTransform": "uppercase" }
+			},
+			"core/separator": { "color": { "text": "var(--wp--preset--color--concrete)" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Encabezado", "area": "header" },
+		{ "name": "footer", "title": "Pie de página", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-wide", "title": "Página ancha (sin título)", "postTypes": [ "page" ] }
+	]
+}

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Vimas Industrial: estilos del tema
+   ========================================================================== */
+
+:root {
+	--vimas-ink: var(--wp--preset--color--ink, #15181c);
+	--vimas-steel: var(--wp--preset--color--steel, #262b31);
+	--vimas-iron: var(--wp--preset--color--iron, #59616b);
+	--vimas-concrete: var(--wp--preset--color--concrete, #e7e4dd);
+	--vimas-paper: var(--wp--preset--color--paper, #f5f3ee);
+	--vimas-safety: var(--wp--preset--color--safety, #ffc21a);
+	--vimas-rust: var(--wp--preset--color--rust, #b8430f);
+	--vimas-display: var(--wp--preset--font-family--display);
+	--vimas-wa: #1fa855;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+:where(.wp-site-blocks) > * { margin-block-start: 0; }
+
+/* ---------- Barras superiores ---------- */
+.vimas-demo-bar p, .vimas-topbar p { margin: 0; }
+.vimas-topbar { letter-spacing: .02em; }
+
+/* ---------- Logo ---------- */
+.vimas-logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--vimas-ink); }
+.vimas-logo svg { flex: none; }
+.vimas-logo__text { display: flex; flex-direction: column; line-height: .9; }
+.vimas-logo__name { font-family: var(--vimas-display); font-weight: 800; font-size: 2rem; text-transform: uppercase; letter-spacing: .02em; }
+.vimas-logo__tag { font-family: var(--vimas-display); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--vimas-iron); }
+.vimas-logo--light { color: #fff; margin-bottom: 1rem; }
+.vimas-logo--light .vimas-logo__tag { color: var(--vimas-safety); }
+
+/* ---------- Encabezado ---------- */
+.vimas-header { position: sticky; top: 0; z-index: 50; }
+.admin-bar .vimas-header { top: 32px; }
+.vimas-header__row { gap: 1.5rem; }
+.vimas-search { flex: 1 1 auto; max-width: 440px; }
+.vimas-search .wp-block-search__inside-wrapper { border: 2px solid var(--vimas-ink); border-radius: 2px; padding: 0; background: #fff; }
+.vimas-search .wp-block-search__input { border: 0; padding: .65rem .9rem; font-size: .95rem; }
+.vimas-search .wp-block-search__button { margin: 0; border-radius: 0; background: var(--vimas-ink); color: var(--vimas-safety); padding: .55rem .8rem; }
+.vimas-search .wp-block-search__button:hover { background: var(--vimas-safety); color: var(--vimas-ink); }
+.vimas-header__actions { gap: 1.25rem; }
+.vimas-nav a { text-decoration: none; padding: .25rem 0; border-bottom: 3px solid transparent; }
+.vimas-nav a:hover, .vimas-nav .current-menu-item > a { border-bottom-color: var(--vimas-safety); color: var(--vimas-ink); }
+.vimas-cart .wc-block-mini-cart__button { color: var(--vimas-ink); }
+.vimas-cart .wc-block-mini-cart__badge { background: var(--vimas-safety); color: var(--vimas-ink); font-weight: 700; }
+
+@media (max-width: 900px) {
+	.vimas-header__row { flex-wrap: wrap !important; }
+	.vimas-search { order: 3; flex-basis: 100%; max-width: none; }
+	.vimas-topbar .wp-block-group > p:last-child { display: none; }
+	.vimas-header { position: static; }
+}
+
+/* ---------- Kicker / títulos de sección ---------- */
+.vimas-kicker { display: inline-block; font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; color: var(--vimas-ink); background: var(--vimas-safety); padding: .2rem .6rem; margin-bottom: 0; }
+.vimas-section-head { margin-bottom: var(--wp--preset--spacing--40); border-bottom: 3px solid var(--vimas-ink); padding-bottom: .75rem; }
+.vimas-section-head h2 { margin: 0; }
+.vimas-section-head p { margin: 0; font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.vimas-section-head a { text-decoration: none; }
+
+/* ---------- Hero ---------- */
+.vimas-hero { position: relative; overflow: hidden; }
+.vimas-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+.vimas-hero > * { position: relative; }
+.vimas-hero h1 { margin-top: 1rem; text-wrap: balance; }
+.vimas-mark { color: var(--vimas-safety); }
+.vimas-hero .is-style-outline .wp-block-button__link { color: #fff; border: 2px solid #fff; background: transparent; }
+.vimas-hero .is-style-outline .wp-block-button__link:hover { background: #fff; color: var(--vimas-ink); }
+.vimas-hero__facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.75rem; color: var(--vimas-concrete); }
+.vimas-hero__facts li { display: flex; align-items: center; gap: .45rem; }
+.vimas-hero__facts li::before { content: ""; width: 10px; height: 10px; background: var(--vimas-safety); transform: rotate(45deg); }
+.vimas-hero__art img { width: 100%; height: auto; }
+@media (max-width: 781px) { .vimas-hero__art { max-width: 420px; margin-inline: auto; } }
+
+/* ---------- Beneficios ---------- */
+.vimas-benefits .wp-block-columns { gap: 2rem; }
+.vimas-benefits h3 { margin: .25rem 0 .4rem; font-size: 1.5rem; }
+.vimas-benefits p { margin: 0; }
+.vimas-benefits__num { font-family: var(--vimas-display); font-weight: 800; font-size: 1rem; letter-spacing: .1em; border-top: 3px solid var(--vimas-ink); padding-top: .5rem; display: inline-block; }
+
+/* ---------- Grilla de categorías ---------- */
+.vimas-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+.vimas-cat-card { display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem; background: #fff; border: 1px solid var(--vimas-concrete); text-decoration: none; color: var(--vimas-ink); position: relative; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.vimas-cat-card::after { content: "→"; position: absolute; right: 1rem; top: 1rem; font-weight: 700; opacity: 0; transition: opacity .15s ease, transform .15s ease; }
+.vimas-cat-card:hover { transform: translateY(-3px); border-color: var(--vimas-ink); box-shadow: 6px 6px 0 var(--vimas-safety); color: var(--vimas-ink); }
+.vimas-cat-card:hover::after { opacity: 1; transform: translateX(3px); }
+.vimas-cat-card img { width: 96px; height: 96px; margin-bottom: .5rem; }
+.vimas-cat-card__title { font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; font-size: 1.35rem; line-height: 1.05; }
+.vimas-cat-card__text { font-size: .9rem; color: var(--vimas-iron); }
+
+/* ---------- Productos (shortcode y bloques) ---------- */
+.woocommerce ul.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; }
+.woocommerce ul.products::before, .woocommerce ul.products::after { display: none; }
+.woocommerce ul.products li.product { width: auto !important; margin: 0 !important; float: none; background: #fff; border: 1px solid var(--vimas-concrete); padding: 0 0 1rem; display: flex; flex-direction: column; position: relative; transition: border-color .15s ease, box-shadow .15s ease; }
+.woocommerce ul.products li.product:hover { border-color: var(--vimas-ink); box-shadow: 6px 6px 0 var(--vimas-safety); }
+.woocommerce ul.products li.product a img { margin: 0 0 .75rem; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-family: var(--vimas-body, inherit); font-size: 1rem; font-weight: 600; text-transform: none; line-height: 1.3; padding: 0 1rem; color: var(--vimas-ink); }
+.woocommerce ul.products li.product .price { padding: 0 1rem; color: var(--vimas-ink); font-family: var(--vimas-display); font-weight: 700; font-size: 1.5rem; }
+.woocommerce ul.products li.product .price del { font-size: 1rem; color: var(--vimas-iron); font-weight: 600; }
+.woocommerce ul.products li.product .price ins { text-decoration: none; }
+.woocommerce ul.products li.product .button { margin: auto 1rem 0; text-align: center; }
+.woocommerce ul.products li.product a.woocommerce-LoopProduct-link { text-decoration: none; }
+.woocommerce span.onsale { background: var(--vimas-rust); color: #fff; border-radius: 0; min-height: 0; min-width: 0; line-height: 1; padding: .45rem .6rem; font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; top: .75rem; left: .75rem; right: auto; margin: 0; }
+.woocommerce a.button, .woocommerce button.button, .wc-block-components-product-button .wp-block-button__link, .wc-block-components-button:not(.is-link) {
+	background: var(--vimas-safety); color: var(--vimas-ink); border-radius: 2px; font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.woocommerce a.button:hover, .woocommerce button.button:hover, .wc-block-components-product-button .wp-block-button__link:hover { background: var(--vimas-ink); color: var(--vimas-safety); }
+@media (max-width: 1000px) { .woocommerce ul.products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .woocommerce ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .woocommerce ul.products li.product .price { font-size: 1.2rem; } }
+
+/* Bloques de catálogo de WooCommerce (plantillas de tienda) */
+.wc-block-product-template .wc-block-product, .wp-block-woocommerce-product-template .wc-block-product { background: #fff; border: 1px solid var(--vimas-concrete); padding-bottom: 1rem; transition: border-color .15s ease, box-shadow .15s ease; }
+.wc-block-product-template .wc-block-product:hover, .wp-block-woocommerce-product-template .wc-block-product:hover { border-color: var(--vimas-ink); box-shadow: 6px 6px 0 var(--vimas-safety); }
+.wc-block-product .wp-block-post-title { font-family: inherit; text-transform: none; font-weight: 600; font-size: 1rem !important; line-height: 1.3; padding-inline: 1rem; }
+.wc-block-product .wp-block-post-title a { text-decoration: none; }
+.wc-block-product .wc-block-components-product-price { font-family: var(--vimas-display); font-weight: 700; font-size: 1.4rem !important; }
+.wc-block-components-product-sale-badge { background: var(--vimas-rust) !important; color: #fff !important; border: 0 !important; border-radius: 0 !important; font-family: var(--vimas-display); text-transform: uppercase; }
+.wc-block-components-product-image { margin-bottom: .75rem !important; }
+
+/* ---------- Ficha de producto ---------- */
+.single-product .wp-block-post-title { text-transform: none; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; }
+.single-product .wc-block-components-product-price, .single-product .price { font-family: var(--vimas-display); font-weight: 800; font-size: 2.25rem !important; color: var(--vimas-ink) !important; }
+.vimas-price-note { font-size: .85rem; color: var(--vimas-iron); margin-top: .25rem; }
+.vimas-product-wa { margin-top: 1rem; }
+.vimas-product-wa__btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.2rem; border: 2px solid var(--vimas-wa); color: var(--vimas-wa); font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; border-radius: 2px; }
+.vimas-product-wa__btn::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.vimas-product-wa__btn:hover { background: var(--vimas-wa); color: #fff; }
+.woocommerce-product-attributes th, .woocommerce-product-attributes td { padding: .6rem .8rem; border-bottom: 1px solid var(--vimas-concrete); text-align: left; }
+.woocommerce-product-attributes th { font-family: var(--vimas-display); text-transform: uppercase; letter-spacing: .04em; width: 35%; }
+
+/* ---------- Empresas (B2B) ---------- */
+.vimas-checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.vimas-checklist li { position: relative; padding: 1rem 1rem 1rem 3.25rem; background: rgba(255,255,255,.04); border-left: 3px solid var(--vimas-safety); }
+.vimas-checklist li::before { content: "✓"; position: absolute; left: 1rem; top: .95rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; background: var(--vimas-safety); color: var(--vimas-ink); font-weight: 800; font-size: .9rem; }
+.vimas-checklist strong { color: #fff; }
+.vimas-checklist--dark li { background: #fff; border: 1px solid var(--vimas-concrete); border-left: 3px solid var(--vimas-safety); }
+.vimas-checklist--dark strong { color: var(--vimas-ink); }
+.vimas-b2b .is-style-outline .wp-block-button__link { color: #fff; border: 2px solid #fff; background: transparent; }
+.vimas-b2b .is-style-outline .wp-block-button__link:hover { background: #fff; color: var(--vimas-ink); }
+
+.vimas-steps { counter-reset: step; list-style: none; padding: 0; display: grid; gap: .75rem; }
+.vimas-steps li { counter-increment: step; position: relative; padding: 1rem 1rem 1rem 4rem; background: #fff; border: 1px solid var(--vimas-concrete); }
+.vimas-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 1rem; top: .8rem; font-family: var(--vimas-display); font-weight: 800; font-size: 1.6rem; color: var(--vimas-rust); }
+
+/* ---------- Contacto ---------- */
+.vimas-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.vimas-info > div { background: #fff; border: 1px solid var(--vimas-concrete); border-top: 4px solid var(--vimas-safety); padding: 1.1rem 1.2rem; }
+.vimas-info dt { font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .3rem; }
+.vimas-info dd { margin: 0; color: var(--vimas-steel); }
+.vimas-info small { color: var(--vimas-iron); }
+@media (max-width: 600px) { .vimas-info { grid-template-columns: 1fr; } }
+
+/* ---------- Botones WhatsApp ---------- */
+.vimas-btn-whatsapp .wp-block-button__link { background: var(--vimas-wa); color: #fff; border-color: var(--vimas-wa); }
+.vimas-btn-whatsapp .wp-block-button__link:hover { background: #fff; color: var(--vimas-wa); }
+.vimas-hero .vimas-btn-whatsapp.is-style-outline .wp-block-button__link { background: transparent; border-color: #fff; color: #fff; }
+.vimas-hero .vimas-btn-whatsapp.is-style-outline .wp-block-button__link:hover { background: var(--vimas-wa); border-color: var(--vimas-wa); }
+
+.vimas-wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 100; display: inline-flex; align-items: center; gap: .5rem; background: var(--vimas-wa); color: #fff; text-decoration: none; padding: .7rem 1.1rem .7rem .8rem; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.25); font-family: var(--vimas-display); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.vimas-wa-float:hover { color: #fff; transform: translateY(-2px); }
+@media (max-width: 600px) { .vimas-wa-float span { display: none; } .vimas-wa-float { padding: .8rem; } }
+
+/* ---------- Pie ---------- */
+.vimas-footer h3 { font-size: 1.15rem; letter-spacing: .08em; }
+.vimas-footer__list { list-style: none; padding: 0; display: grid; gap: .35rem; }
+.vimas-footer a { text-decoration: none; }
+.vimas-footer a:hover { color: var(--vimas-safety) !important; }
+
+/* ---------- Varios ---------- */
+.vimas-page-title { border-bottom: 4px solid var(--vimas-safety); padding-bottom: .5rem; display: inline-block; }
+:focus-visible { outline: 3px solid var(--vimas-safety); outline-offset: 2px; }
+
+/* Catálogo en bloques: 4 columnas, texto alineado a la izquierda */
+.wp-block-woocommerce-product-template.wc-block-product-template,
+ul.wc-block-product-template { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem !important; }
+ul.wc-block-product-template > li.wc-block-product { width: auto !important; max-width: none !important; margin: 0 !important; display: flex; flex-direction: column; text-align: left; }
+ul.wc-block-product-template > li.wc-block-product > * { text-align: left !important; justify-content: flex-start !important; }
+ul.wc-block-product-template .wc-block-components-product-price { padding-inline: 1rem; }
+ul.wc-block-product-template .wp-block-button, ul.wc-block-product-template .wc-block-components-product-button { margin: auto 1rem 0 !important; align-items: stretch !important; }
+ul.wc-block-product-template .wp-block-button__link { width: 100%; }
+@media (max-width: 1000px) { ul.wc-block-product-template { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { ul.wc-block-product-template { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem !important; } }
+.woocommerce-breadcrumb a { color: var(--vimas-iron); }
+ul.wc-block-product-template .wp-block-woocommerce-product-price, ul.wc-block-product-template .wc-block-components-product-price { text-align: left !important; display: block; }
+@media (max-width: 600px) { .vimas-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .vimas-cat-card { padding: 1rem; } .vimas-cat-card img { width: 72px; height: 72px; } .vimas-cat-card__title { font-size: 1.1rem; } }
