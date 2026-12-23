@@ -4,18 +4,30 @@
 		"title": "Ferretería Vimas: tema WordPress a medida",
 		"description": "Demo de una ferretería industrial ficticia con tema de bloques propio y WooCommerce.",
 		"author": "RubenEduardoG",
-		"categories": [ "Themes", "WooCommerce" ]
+		"categories": [
+			"Themes",
+			"WooCommerce"
+		]
 	},
 	"landingPage": "/",
-	"preferredVersions": { "php": "8.3", "wp": "latest" },
-	"features": { "networking": true },
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
 	"login": true,
 	"steps": [
-		{ "step": "setSiteLanguage", "language": "es_AR" },
 		{
 			"step": "installPlugin",
-			"pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" },
-			"options": { "activate": true }
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "woocommerce"
+			},
+			"options": {
+				"activate": true
+			}
 		},
 		{
 			"step": "installTheme",
@@ -25,7 +37,13 @@
 				"ref": "main",
 				"path": "vimas"
 			},
-			"options": { "activate": true }
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteLanguage",
+			"language": "es_AR"
 		},
 		{
 			"step": "runPHP",

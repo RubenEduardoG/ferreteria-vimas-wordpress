@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería Vimas · Demo WordPress + WooCommerce</title>
+<meta name="description" content="Sitio de demostración: ferretería industrial ficticia con tema de WordPress a medida y tienda WooCommerce, desarrollado por Rubén Gutiérrez con Claude Code.">
+<meta property="og:title" content="Ferretería Vimas · Demo WordPress + WooCommerce">
+<meta property="og:description" content="Tema de WordPress a medida con tienda WooCommerce y consultas por WhatsApp. Sitio de demostración.">
+<meta property="og:image" content="https://raw.githubusercontent.com/RubenEduardoG/ferreteria-vimas-wordpress/main/docs/portada.jpg">
+<meta name="theme-color" content="#15181c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='24,2 43,13 43,35 24,46 5,35 5,13' fill='%23ffc21a'/%3E%3Cpolygon points='24,9 37,16.5 37,31.5 24,39 11,31.5 11,16.5' fill='%2315181c'/%3E%3Ccircle cx='24' cy='24' r='6.5' fill='%23ffc21a'/%3E%3C/svg%3E">
+<style>
+	html, body { margin: 0; height: 100%; background: #15181c; }
+	#wp { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f5f3ee; }
+
+	#loader { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: #15181c; color: #e7e4dd;
+		font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; transition: opacity .5s ease, visibility .5s; }
+	#loader.done { opacity: 0; visibility: hidden; }
+	#loader::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+		background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+		background-size: 40px 40px; }
+	.box { position: relative; width: min(440px, 86vw); text-align: center; }
+	.logo { display: inline-flex; align-items: center; gap: .7rem; margin-bottom: 1.6rem; }
+	.logo svg { animation: spin 3s linear infinite; }
+	.name { font-size: 3rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; line-height: .9; color: #fff; text-align: left; }
+	.tag { display: block; font-size: .85rem; letter-spacing: .18em; color: #ffc21a; text-transform: uppercase; }
+	.bar { height: 8px; background: #2f353c; overflow: hidden; }
+	.bar span { display: block; height: 100%; width: 0; background: repeating-linear-gradient(45deg, #ffc21a 0 14px, #e0a800 14px 28px); transition: width .6s ease; }
+	.step { margin: .9rem 0 0; font-size: 1.15rem; letter-spacing: .06em; text-transform: uppercase; min-height: 1.4em; }
+	.note { margin: 1.4rem 0 0; font-family: system-ui, sans-serif; font-size: .85rem; line-height: 1.5; color: #8b939c; }
+	.note a { color: #ffc21a; }
+	.error { display: none; margin-top: 1rem; font-family: system-ui, sans-serif; font-size: .95rem; }
+	.error a { color: #ffc21a; }
+	@keyframes spin { to { transform: rotate(360deg); } }
+	@media (prefers-reduced-motion: reduce) { .logo svg { animation: none; } }
+</style>
+</head>
+<body>
+<iframe id="wp" title="Ferretería Vimas (WordPress)" allow="clipboard-write"></iframe>
+
+<div id="loader" role="status" aria-live="polite">
+	<div class="box">
+		<div class="logo">
+			<svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="#ffc21a"/><polygon points="24,9 37,16.5 37,31.5 24,39 11,31.5 11,16.5" fill="#15181c"/><circle cx="24" cy="24" r="6.5" fill="#ffc21a"/></svg>
+			<div class="name">Vimas<span class="tag">Ferretería industrial</span></div>
+		</div>
+		<div class="bar"><span id="progress"></span></div>
+		<p class="step" id="step">Encendiendo WordPress…</p>
+		<p class="note">Se está armando un WordPress completo con WooCommerce dentro de tu navegador. La primera vez tarda unos 20–30 segundos.<br>
+		Sitio de demostración · <a href="https://github.com/RubenEduardoG/ferreteria-vimas-wordpress" target="_blank" rel="noopener">ver el código</a></p>
+		<p class="error" id="error">No se pudo cargar la demo. <a id="fallback" href="#">Abrirla directamente en WordPress Playground</a></p>
+	</div>
+</div>
+
+<script type="module">
+	const BLUEPRINT_URL = 'https://raw.githubusercontent.com/RubenEduardoG/ferreteria-vimas-wordpress/main/blueprint.json';
+	const PLAYGROUND = 'https://playground.wordpress.net';
+
+	const progress = document.getElementById('progress');
+	const stepEl = document.getElementById('step');
+	const loader = document.getElementById('loader');
+	document.getElementById('fallback').href = PLAYGROUND + '/?blueprint-url=' + encodeURIComponent(BLUEPRINT_URL);
+
+	// Avance visual aproximado mientras Playground trabaja.
+	const steps = [
+		[6, 'Encendiendo WordPress…'],
+		[30, 'Instalando WooCommerce…'],
+		[55, 'Activando el tema Vimas…'],
+		[70, 'Traduciendo al español…'],
+		[85, 'Cargando productos y precios…'],
+		[94, 'Últimos ajustes…'],
+	];
+	let i = 0;
+	const tick = () => {
+		if (i < steps.length) {
+			progress.style.width = steps[i][0] + '%';
+			stepEl.textContent = steps[i][1];
+			i++;
+		}
+	};
+	tick();
+	const timer = setInterval(tick, 4500);
+
+	try {
+		const { startPlaygroundWeb } = await import(PLAYGROUND + '/client/index.js');
+		const blueprint = await (await fetch(BLUEPRINT_URL, { cache: 'no-store' })).json();
+		await startPlaygroundWeb({
+			iframe: document.getElementById('wp'),
+			remoteUrl: PLAYGROUND + '/remote.html',
+			blueprint,
+		});
+		clearInterval(timer);
+		progress.style.width = '100%';
+		stepEl.textContent = '¡Listo!';
+		setTimeout(() => loader.classList.add('done'), 400);
+	} catch (e) {
+		console.error(e);
+		clearInterval(timer);
+		stepEl.textContent = 'Hubo un problema';
+		document.getElementById('error').style.display = 'block';
+	}
+</script>
+</body>
+</html>

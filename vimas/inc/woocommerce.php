@@ -84,11 +84,47 @@ add_filter(
 			'Sort by popularity' => 'Más vendidos',
 			'Shop'             => 'Tienda',
 			'Home'             => 'Inicio',
+			'Sale'             => 'Oferta',
+			'Showing the single result' => 'Mostrando el único producto',
+			'Breadcrumb'       => 'Ruta de navegación',
+			'Previous'         => 'Anterior',
+			'Next'             => 'Siguiente',
 		);
+		if ( 0 === strpos( get_locale(), 'es' ) && $translation !== $text ) {
+			return $translation; // Ya traducido por el paquete de idioma.
+		}
 		return isset( $map[ $text ] ) ? $map[ $text ] : $translation;
 	},
 	10,
 	2
+);
+
+add_filter(
+	'gettext_with_context_woocommerce',
+	function ( $translation, $text ) {
+		$map = array( 'Home' => 'Inicio', 'Sale' => 'Oferta' );
+		return ( $translation === $text && isset( $map[ $text ] ) ) ? $map[ $text ] : $translation;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'ngettext_woocommerce',
+	function ( $translation, $single, $plural, $number ) {
+		if ( $translation !== $single && $translation !== $plural ) {
+			return $translation;
+		}
+		$map = array(
+			'Showing all %1$d result' => array( 'Mostrando %1$d producto', 'Mostrando los %1$d productos' ),
+		);
+		if ( isset( $map[ $single ] ) ) {
+			return 1 === (int) $number ? $map[ $single ][0] : $map[ $single ][1];
+		}
+		return $translation;
+	},
+	10,
+	4
 );
 
 /**
