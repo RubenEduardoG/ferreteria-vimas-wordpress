@@ -53,56 +53,30 @@
 	</div>
 </div>
 
-<script type="module">
+<script>
+	// Se embebe Playground desde su propio dominio: así puede descargar WooCommerce,
+	// el tema desde GitHub y las traducciones sin problemas de CORS.
 	const BLUEPRINT_URL = 'https://raw.githubusercontent.com/RubenEduardoG/ferreteria-vimas-wordpress/main/blueprint.json';
-	const PLAYGROUND = 'https://playground.wordpress.net';
-
+	const PLAYGROUND = 'https://playground.wordpress.net/';
+	const src = PLAYGROUND + '?mode=seamless&blueprint-url=' + encodeURIComponent(BLUEPRINT_URL);
+	const frame = document.getElementById('wp');
 	const progress = document.getElementById('progress');
 	const stepEl = document.getElementById('step');
 	const loader = document.getElementById('loader');
-	document.getElementById('fallback').href = PLAYGROUND + '/?blueprint-url=' + encodeURIComponent(BLUEPRINT_URL);
+	document.getElementById('fallback').href = PLAYGROUND + '?blueprint-url=' + encodeURIComponent(BLUEPRINT_URL);
 
-	// Avance visual aproximado mientras Playground trabaja.
-	const steps = [
-		[6, 'Encendiendo WordPress…'],
-		[30, 'Instalando WooCommerce…'],
-		[55, 'Activando el tema Vimas…'],
-		[70, 'Armando el catálogo…'],
-		[85, 'Cargando productos y precios…'],
-		[94, 'Últimos ajustes…'],
-	];
+	const steps = [[8, 'Encendiendo WordPress…'], [35, 'Instalando WooCommerce…'], [60, 'Activando el tema Vimas…'], [80, 'Cargando productos y precios…'], [95, 'Últimos ajustes…']];
 	let i = 0;
-	const tick = () => {
-		if (i < steps.length) {
-			progress.style.width = steps[i][0] + '%';
-			stepEl.textContent = steps[i][1];
-			i++;
-		}
-	};
+	const tick = () => { if (i < steps.length) { progress.style.width = steps[i][0] + '%'; stepEl.textContent = steps[i][1]; i++; } };
 	tick();
-	const timer = setInterval(tick, 4500);
+	const timer = setInterval(tick, 5000);
+	const finish = () => { clearInterval(timer); progress.style.width = '100%'; stepEl.textContent = '¡Listo!'; setTimeout(() => loader.classList.add('done'), 400); };
 
-	try {
-		const { startPlaygroundWeb } = await import(PLAYGROUND + '/client/index.js');
-		const blueprint = await (await fetch(BLUEPRINT_URL, { cache: 'no-store' })).json();
-		// Embebido fuera de playground.wordpress.net, la descarga de traducciones falla (CORS).
-		// El tema ya trae en español los textos principales de la tienda.
-		blueprint.steps = blueprint.steps.filter((s) => s.step !== 'setSiteLanguage');
-		await startPlaygroundWeb({
-			iframe: document.getElementById('wp'),
-			remoteUrl: PLAYGROUND + '/remote.html',
-			blueprint,
-		});
-		clearInterval(timer);
-		progress.style.width = '100%';
-		stepEl.textContent = '¡Listo!';
-		setTimeout(() => loader.classList.add('done'), 400);
-	} catch (e) {
-		console.error(e);
-		clearInterval(timer);
-		stepEl.textContent = 'Hubo un problema';
-		document.getElementById('error').style.display = 'block';
-	}
+	// Playground muestra su propia barra de carga dentro del iframe; mostramos la
+	// pantalla de Vimas unos segundos y después dejamos ver el iframe.
+	frame.addEventListener('load', () => setTimeout(finish, 2500), { once: true });
+	setTimeout(finish, 30000);
+	frame.src = src;
 </script>
 </body>
 </html>
