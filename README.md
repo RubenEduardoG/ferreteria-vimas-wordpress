@@ -2,8 +2,8 @@
 
 Sitio de demostración de una **ferretería industrial ficticia**, con un tema de bloques de WordPress hecho desde cero (sin constructores visuales ni temas comprados) e integrado con WooCommerce y WhatsApp.
 
-> **Demo en vivo (WordPress Playground, se abre en el navegador sin instalar nada):**
-> https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/RubenEduardoG/ferreteria-vimas-wordpress/main/blueprint.json
+> **Demo en vivo:** https://ferreteria-vimas.vercel.app
+> (WordPress completo corriendo en el navegador con WordPress Playground; también se puede abrir directo en [Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/RubenEduardoG/ferreteria-vimas-wordpress/main/blueprint.json))
 >
 > La primera carga tarda unos segundos porque instala WordPress, WooCommerce, el tema y los productos de prueba.
 
