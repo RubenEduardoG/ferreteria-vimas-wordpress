@@ -67,7 +67,7 @@
 		[6, 'Encendiendo WordPress…'],
 		[30, 'Instalando WooCommerce…'],
 		[55, 'Activando el tema Vimas…'],
-		[70, 'Traduciendo al español…'],
+		[70, 'Armando el catálogo…'],
 		[85, 'Cargando productos y precios…'],
 		[94, 'Últimos ajustes…'],
 	];
@@ -85,6 +85,9 @@
 	try {
 		const { startPlaygroundWeb } = await import(PLAYGROUND + '/client/index.js');
 		const blueprint = await (await fetch(BLUEPRINT_URL, { cache: 'no-store' })).json();
+		// Embebido fuera de playground.wordpress.net, la descarga de traducciones falla (CORS).
+		// El tema ya trae en español los textos principales de la tienda.
+		blueprint.steps = blueprint.steps.filter((s) => s.step !== 'setSiteLanguage');
 		await startPlaygroundWeb({
 			iframe: document.getElementById('wp'),
 			remoteUrl: PLAYGROUND + '/remote.html',
